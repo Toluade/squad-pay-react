@@ -1,7 +1,10 @@
 name: CI
 on:
+  # Only main on push: PR branches are covered by pull_request, so triggering
+  # on both would run every commit twice. Open a draft PR to get CI on
+  # work in progress.
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
 
 permissions:
