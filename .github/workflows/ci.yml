@@ -1,7 +1,10 @@
 name: CI
 on:
+  # Only main on push: PR branches are covered by pull_request, so triggering
+  # on both would run every commit twice. Open a draft PR to get CI on
+  # work in progress.
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
 
 permissions:
@@ -18,7 +21,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [18, 20, 22]
+        # Development requires Node 20+ (vitest 3 pulls in vite 7, which needs
+        # ^20.19.0 || >=22.12.0). The published package itself still supports
+        # the >=18 declared in package.json engines.
+        node: [20, 22]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
