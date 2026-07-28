@@ -34,7 +34,8 @@ Experience the power of SquadPay today and revolutionize the way you handle paym
    - [useSquadPay](#usesquadpay)
    - [SquadProvider](#squadprovider)
 3. [Troubleshooting](#troubleshooting)
-4. [License](#license)
+4. [Development](#development)
+5. [License](#license)
 
 ## Installation
 
@@ -170,6 +171,18 @@ network access to `checkout.squadco.com`.
 The script is only injected in the browser (it is skipped when `document` is
 undefined), so server-side rendering will not crash, but the widget itself only
 runs on the client.
+
+## Development
+
+The package supports Node 18 and above at runtime, but **working on this
+repository requires Node 20 or newer** — the test toolchain (`vitest` 3, which
+pulls in `vite` 7) will not install on Node 18.
+
+```sh
+yarn install
+yarn test    # run the test suite once
+yarn build   # produce dist/
+```
 
 ## License
 
