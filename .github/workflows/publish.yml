@@ -7,11 +7,20 @@ permissions:
   contents: read
   id-token: write
 
+# setup-node's registry-url writes an .npmrc containing
+# //registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}. Publishing here uses OIDC
+# trusted publishing, so no such token exists — and yarn 1 aborts with "Failed
+# to replace env in config" on an undefined variable instead of substituting
+# empty. Defining it empty satisfies yarn; npm disregards the authToken line
+# once OIDC has supplied a short-lived token.
+env:
+  NODE_AUTH_TOKEN: ""
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check tag matches package.json
         id: version
@@ -24,7 +33,7 @@ jobs:
             *)   echo "dist_tag=latest" >> "$GITHUB_OUTPUT" ;;
           esac
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           registry-url: "https://registry.npmjs.org"
